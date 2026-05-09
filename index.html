@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>環境問題は「知らない人」こそ、知ってほしい — アースデイ東京に参加して</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@300;400&display=swap"
+    rel="stylesheet"
+  >
+  <style>
+    /* ── Reset ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── Design tokens ── */
+    :root {
+      --earth:     #2d4a2d;
+      --moss:      #4a6741;
+      --sage:      #7a9e72;
+      --mist:      #c8d9c0;
+      --parchment: #f4f0e6;
+      --sand:      #e8e0cc;
+      --ink:       #1a1a18;
+      --mid:       #4a4a44;
+    }
+
+    /* ── Base ── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--parchment);
+      color: var(--ink);
+      font-family: 'Noto Serif JP', serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    /* ── Header ── */
+    header {
+      position: relative;
+      background-color: var(--earth);
+      padding: 80px 24px 64px;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 20%, rgba(74,103,65,0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 10% 90%, rgba(122,158,114,0.25) 0%, transparent 50%);
+    }
+
+    .header-inner {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--mist);
+      border: 1px solid rgba(200,217,192,0.4);
+      padding: 4px 12px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    h1 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.4s forwards;
+    }
+
+    h1 .accent { color: var(--mist); }
+
+    .subtitle {
+      margin-top: 16px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--mist);
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.6s forwards;
+    }
+
+    .meta {
+      margin-top: 32px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: rgba(200,217,192,0.7);
+      opacity: 0;
+      animation: fadeUp 0.9s ease 0.8s forwards;
+    }
+
+    /* ── Intro band ── */
+    .intro-band {
+      background: var(--sand);
+      border-bottom: 1px solid rgba(74,103,65,0.15);
+    }
+
+    /* 縦並び */
+    .intro-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* 各カラム：縦棒＋テキスト */
+    .intro-block {
+      display: flex;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    /* 縦棒：高さをテキストに合わせて自動で伸びる */
+    .intro-bar {
+      flex-shrink: 0;
+      width: 3px;
+      background: var(--sage);
+      border-radius: 2px;
+      /* align-self: stretch で親の高さいっぱいに伸びる */
+      align-self: stretch;
+    }
+
+    .intro-block-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .intro-label {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--sage);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .intro-text {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--moss);
+      line-height: 2;
+    }
+
+    .intro-text strong {
+      color: var(--earth);
+      font-weight: 600;
+    }
+
+    /* スマホ：1カラムに戻す */
+    @media (max-width: 640px) {
+      .intro-inner {
+        grid-template-columns: 1fr;
+        gap: 36px 0;
+        padding: 36px 20px;
+      }
+    }
+
+    /* ── Article ── */
+    article {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 64px 24px 96px;
+    }
+
+    section {
+      margin-bottom: 52px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--earth);
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+    }
+
+    h2::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--sage);
+      flex-shrink: 0;
+    }
+
+    p {
+      margin-bottom: 18px;
+      color: var(--mid);
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    strong {
+      color: var(--earth);
+      font-weight: 600;
+    }
+
+    .pullquote {
+      position: relative;
+      margin: 40px 0;
+      padding: 28px 32px;
+      background: var(--sand);
+      border-radius: 2px;
+    }
+
+    .pullquote::before {
+      content: '\201C';
+      position: absolute;
+      top: -12px;
+      left: 24px;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 72px;
+      color: var(--sage);
+      line-height: 1;
+    }
+
+    .pullquote p {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--earth);
+      line-height: 1.85;
+    }
+
+    .cycle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--sage);
+      margin-bottom: 10px;
+    }
+
+    .cycle-label::before {
+      content: '';
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--sage);
+    }
+
+    .steps {
+      margin: 32px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 0 16px;
+      margin-bottom: 0;
+      align-items: start;
+    }
+
+    .step-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--earth);
+      color: var(--mist);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-body strong {
+      display: block;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--earth);
+      margin-bottom: 6px;
+    }
+
+    .step-body p { font-size: 14px; margin: 0 0 6px; }
+
+    .step-example {
+      margin-top: 8px;
+      padding: 10px 14px;
+      background: rgba(122,158,114,0.12);
+      border-left: 2px solid var(--sage);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      color: var(--moss);
+      line-height: 1.8;
+    }
+
+    .fact-note {
+      margin-top: 32px;
+      padding: 18px 20px;
+      background: rgba(45,74,45,0.06);
+      border: 1px solid rgba(74,103,65,0.25);
+      border-radius: 2px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      color: var(--moss);
+      line-height: 1.9;
+    }
+
+    .fact-label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      color: var(--sage);
+    }
+
+    .fact-refs {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(74,103,65,0.2);
+      font-size: 12px;
+    }
+
+    .fact-refs p { margin-bottom: 6px; color: var(--moss); font-size: 12px; }
+
+    .fact-refs a {
+      color: var(--moss);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .section-break {
+      border: none;
+      border-top: 1px solid var(--sand);
+      margin: 56px 0;
+    }
+
+    .reflection-header {
+      display: block;
+      font-family: 'Shippori Mincho', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--earth);
+      letter-spacing: 0.05em;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--mist);
+    }
+
+    .cta-banner {
+      margin-top: 56px;
+      padding: 40px 32px;
+      background: var(--earth);
+      text-align: center;
+      border-radius: 2px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .cta-banner.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    .cta-banner p {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .cta-banner .cta-sub {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--mist);
+      margin-bottom: 0;
+    }
+
+    footer {
+      background: var(--earth);
+      color: var(--mist);
+      text-align: center;
+      padding: 40px 24px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer-bottom p {
+      color: rgba(200,217,192,0.7);
+      font-size: 12px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 60px 20px 48px; }
+      article { padding: 48px 20px 72px; }
+      .pullquote { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="header-inner">
+      <div class="tag">参加レポート</div>
+      <h1>環境問題は<span class="accent">「知らない人」</span>こそ、<br>知ってほしい<br>— アースデイ東京に参加して</h1>
+      <p class="subtitle">
+        専門家じゃなくていい。関心がなくてもいい。<br>
+        知らなかったからこそ、気づけたことがあった。
+      </p>
+      <p class="meta">著者 &nbsp;|&nbsp; あ～ちゃん</p>
+    </div>
+  </header>
+
+  <!-- ── Intro band（2カラム） ── -->
+  <div class="intro-band">
+    <div class="intro-inner">
+
+      <!-- 参加前 -->
+      <div class="intro-block">
+        <div class="intro-bar"></div>
+        <div class="intro-block-content">
+
+          <p class="intro-text">
+            環境問題は、教科書やニュースで見るような「完成された情報」があり、自分はその中から"自分にできること"を見つけて行動するものだと思っていた。<br>
+            だから、<strong>自分は環境問題の当事者ではあるが、どこか距離のある存在のように感じていました。</strong>
+          </p>
+        </div>
+      </div>
+
+      <!-- 参加後 -->
+      <div class="intro-block">
+        <div class="intro-bar"></div>
+        <div class="intro-block-content">
+
+          <p class="intro-text">
+            しかし、今回イベントに参加したことで、<strong>環境問題はもっと身近なものであり、自分自身もその一員として関わることができるのだと実感しました。</strong><br>
+            また、これまで深く知らなかったからこそ、新しく気づかされることや感じることが多くありました。<br>
+            この記事は、環境問題をよく知らない人間が、アースデイ東京の2日間で感じたことの記録です。
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Article ── -->
+  <article>
+
+    <section>
+      <h2>知ることで、考え方が変わった</h2>
+      <p>
+        環境問題について、これまであまり詳しく調べてこなかった。そんな私が、アースデイ東京の2日間を経て感じたことを、言葉にしてみたいと思います。
+      </p>
+      <p>
+        イベントに参加する前、「環境問題」や「社会課題」というテーマは、どこか遠い世界のことのように感じていました。専門的な知識が必要で、一から勉強しなければ語れない——そんなイメージを持っていたのです。
+      </p>
+      <p>
+        でも、この二日間で気づいたことは、知ることには確かな価値があるということです。選択肢が増え、そこで活動している人たちの苦労や熱量を知ることで、感謝できることが増えていく。日々自分が安全に暮らせていることの意味も、少し違って見えてくる。アンテナが、自然とあちこちに向き始めていくのを感じました。
+      </p>
+    </section>
+
+    <section>
+      <div class="pullquote">
+        <p>
+          遠いと思っていたものは決して遠い存在ではなく、自分の生活の中にあり、とても身近なものだった。<br>
+          それは、自分の「所属」や「属性」を通して、すでに環境問題に影響を与える立場にいたことに、イベントへの参加を通して気づけたから。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>「所属」が、問題を自分ごとにする</h2>
+      <p>
+        1日目に印象的だったのが、「ソーシャルバンク」についての話でした。預けられたお金がすべて「社会課題の解決」に使われる金融機関のことです。通常の銀行と違い、利益最大化だけを目的とせず、環境問題・地域活性・福祉といった社会的価値の創出に資金を使う点が最大の特徴です。
+      </p>
+      <p>
+        つまり、「お金の流れそのものを、社会を良くする方向にデザインする仕組み」を利用して、社会や環境を良くしていくための活動をしている団体——目的が明確で、効果があり、それを続けて確かめている団体にお金を貸す銀行があることを知りました。そして、その銀行を選ぶことで、自分のお金が世界が良くなる方に働きかけをすることができることを知りました。
+      </p>
+      <p>
+        誰もが銀行口座を持っている。つまり、自分はすでにこの問題の「一部」なのだ——そう実感した瞬間でした。同じように、電力会社を再生可能エネルギー中心のものに切り替えるという選択肢があること、信用金庫など地域に根ざした金融機関にお金を預けるという選択肢があることも、初めて身近なものとして感じられました。
+      </p>
+      <p>
+        日本の若者の声を政策に届けることを目指す団体の話を聞いたときも、同じ感覚がありました。「自分は若者だ」——その単純な所属意識があるだけで、その活動が急に自分ごとになる。賛同するかどうかではなく、まず「考える」という回路が開いた気がしました。
+      </p>
+      <p>
+        これらはあくまでも一例です。旅行先で現地の文化や暮らしをともに体験するボランティアツーリズムも、自動車を選ぶときの判断も——「知っていれば別の選び方があった」という場面は、日常のあちこちに潜んでいます。自分がどこに所属しているかを知ること、それが問題意識の入り口になるのだと、この2日間で繰り返し感じました。
+      </p>
+    </section>
+
+    <section>
+      <h2>海のない場所で育った私と、プラスチックの話</h2>
+      <p>
+        私はずっと海のない地域で育ってきたので、海洋プラスチック問題はどこか遠いテーマでした。でも、今回のイベントで海に流れ出るプラスチックの現実を映像や話で知ったことで、日焼け止めの成分やゴミの分別といった、日々の小さな行動がにわかに意味を持ちはじめました。
+      </p>
+      <p>
+        「知らなかったから行動できていなかっただけだ」——その気づきは、後悔でもあり、同時に新たに行動しようと意識が変わった瞬間でもありました。身近なところに「できること」がたくさんあったと気づくことは、無力感ではなく、可能性の発見なのだと思います。
+      </p>
+    </section>
+
+    <hr class="section-break">
+
+    <section>
+      <h2>知ることが行動の選択肢になる——4サイクル</h2>
+      <div class="cycle-label">LEARNING CYCLE</div>
+      <p>この2日間の体験を振り返ったとき、ひとつの流れが見えてきました。</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <strong>知る（インプット）</strong>
+            <p>まず情報に触れることで、今まで見えていなかった世界が見えてくる。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <strong>「自分ごと」になる（所属の発見）</strong>
+            <p>「自分は若者だ」「自分も銀行を使っている」「自分も電気を使っている」——そういった気づきが、問題を身近にする。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <strong>選択肢が増える</strong>
+            <p>知識があると、同じ日常の中に「別の選び方」が見えてくる。</p>
+            <div class="step-example">
+              例）お金の一部を、地域のために信用金庫に預けてみる。<br>
+              折角海外に行くなら、現地の文化や暮らしをともに体験するボランティアツーリズムという選択肢もある。
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-body">
+            <strong>アンテナが広がる</strong>
+            <p>興味を持ったことを調べ、また新たな「知る」へとつながっていく。</p>
+          </div>
+        </div>
+      </div>
+      <p>
+        このサイクルが回り始めると、少しずつ日常が変わっていく気がします。劇的な変化でなくていい。まず「知ること」が、すべての出発点になるのだと思います。
+      </p>
+      <div class="fact-note">
+        <span class="fact-label">📊 FACT</span>
+        世界のエネルギー関連CO2排出量のうち、交通・運輸部門は約4分の1近くを占めています（IEA）。自動車の選択も、排出削減の重要な鍵のひとつです。よく「水素自動車はクリーン」と言われますが、注意が必要です。現在普及している水素の多くは、天然ガスなど化石燃料から製造される「グレー水素」であり、その製造過程でCO2が排出されます。走行中の排出はゼロでも、製造工程を含めたトータルで考えることが重要です。再生可能エネルギーで作られる「グリーン水素」の普及が、今後の大きな課題とされています。
+        <div class="fact-refs">
+          <p>📎 参考文献</p>
+          <p>・<a href="https://www.iea.org/reports/transport-energy-and-co2" target="_blank" rel="noopener">Transport, Energy and CO2 — 国際エネルギー機関（IEA）</a>（交通部門は世界のエネルギー起源CO2排出の約4分の1を占める）</p>
+          <p>・<a href="https://www.iea.org/fuels-and-technologies/hydrogen" target="_blank" rel="noopener">Hydrogen — 国際エネルギー機関（IEA）解説ページ</a>（現在の水素は主に石炭や天然ガスなどの化石燃料から生産されている）</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="pullquote">
+        <p>
+          こんなにも多くの人が、より良い社会のために動いている。<br>
+          それを知っただけで、自分も少し前を向けた気がした。
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>知ることは、希望を見つけることでもある</h2>
+      <p>
+        イベントを通じて、環境や社会のために行動しているさまざまな人や団体に出会いました。それぞれの規模も分野も違うけれど、共通しているのは「今よりも少しだけ良い未来を作ろうとしている」という姿勢でした。
+      </p>
+      <p>
+        その姿を見て、焦りや無力感よりも、じんわりとした安心と励ましを感じました。自分一人が急に大きく変わらなくても、アンテナを張って、できることを少しずつ選んでいく——それが、自分にできる参加の形なのかもしれないと思い始めています。
+      </p>
+      <p>
+        アースデイ東京は、知識を詰め込むイベントではなく、自分自身のアイデンティティを問い直す場でもありました。「私はどこに属しているのか。何に関心があるのか。どんな社会を望んでいるのか」——そんな問いを、静かに手渡してもらった2日間でした。
+      </p>
+    </section>
+
+    <hr class="section-break">
+
+    <section>
+      <span class="reflection-header">アースデイ東京で気づいた「届いていない人」の存在</span>
+      <p>
+        アースデイ東京の会場には、環境問題に対して高い関心を持つ方々が多く集まっている印象を受けました。すでに日頃から環境活動に取り組んでいる方や、ボランティアとして積極的に行動している方も多く、その熱量の高さに強く刺激を受けました。
+      </p>
+      <p>
+        一方で、参加してみて感じたのは、私自身のように「環境問題について十分な知識がない状態で参加している人」の少なさでした。アースデイ東京自体が、もともと環境への関心が高い人が集まりやすい場であったことが要因の一つだと思います。忙しい日常の中で自分自身や身近なことで精一杯になり、環境問題をなかなか実感として感じられないという状況も、十分に理解できます。
+      </p>
+      <p>
+        それでも社会全体で見れば、環境問題をまだ十分に知らない人、日常の中で意識する機会が少ない人の方が多いのではないか——そう感じずにはいられませんでした。
+      </p>
+      <p>
+        すでに深い知識を持って活動している人たちが、さらに行動を深め広げていくことは非常に重要です。しかし同時に、より本質的に重要なのは、これまで環境問題に触れる機会がなかった人や、関心はあっても深く知るきっかけを持てていない人に、「知る機会」を届けていくことだと感じました。熱い思いで活動している団体の話を直接聞ける場が、もっと広がっていけばとアースデイ東京に参加して思いました。
+      </p>
+      <p>
+        環境問題はすでに深刻な段階にあります。その影響は未来の話ではなく現在進行形であり、自然の回復力だけでは元に戻すことが難しい段階に差し掛かっています。だからこそ、すでに行動している人たちの努力だけでなく、より多くの人が「自分ごと」として理解し、行動につながる状態を作ることが不可欠だと思います。
+      </p>
+      <p>
+        今回の参加を通して、環境問題への関心の入り口を広げていくことの重要性を、改めて強く感じました。まだ十分に理解していない人にこそ、現場や活動を知る機会を届けていくこと——それが、今後の社会にとって大切な一歩だと考えています。
+      </p>
+    </section>
+
+    <div class="cta-banner">
+      <p>あなたも、まず「知る」ことから始めてみませんか。</p>
+      <p class="cta-sub">知ることは、あなたの日常に新しい選択肢を生む最初の一歩です。</p>
+    </div>
+
+  </article>
+
+  <!-- ── Footer ── -->
+  <footer>
+    <div class="footer-title">A SEED JAPAN</div>
+    <div class="footer-bottom">
+      <p>&nbsp;|&nbsp; Earth Day Tokyoに参加してみて |</p>
+    </div>
+  </footer>
+
+  <!-- ── Scroll reveal ── -->
+  <script>
+    (function () {
+      var els = document.querySelectorAll('section, .cta-banner');
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      els.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
